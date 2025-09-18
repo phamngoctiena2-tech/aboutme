@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Can you understand Almendra? 💖</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background-color: #ffe4e1;
+            color: #4b0082;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            background-color: #fff0f5;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 800px;
+            width: 100%;
+        }
+        h1, h2 {
+            color: #ff69b4;
+        }
+        input[type="text"], input[type="date"] {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ffc0cb;
+            width: 80%;
+            margin-bottom: 20px;
+        }
+        .question-box {
+            background-color: #fff5ee;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .question-box p {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        .question-box label {
+            display: block;
+            margin: 10px 0;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .question-box label:hover {
+            background-color: #ffe4e1;
+        }
+        .button {
+            background-color: #ff69b4;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .button:hover {
+            background-color: #ff1493;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #ff69b4;
+        }
+        .gif-container {
+            margin: 20px 0;
+        }
+        .gif-container img {
+            max-width: 150px;
+            border-radius: 10px;
+        }
+        /* Music icon */
+        #music-icon {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            font-size: 2em;
+            cursor: pointer;
+            color: #ff69b4;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-7px); }
+        }
+    </style>
+</head>
+<body>
+    <div id="music-icon">🎵</div>
+
+    <div class="container">
+        <h1>Can you understand Almendra? 💖</h1>
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/l4pTsh45DgTrK7YM0/giphy.gif" alt="Cute animated question mark">
+        </div>
+        
+        <h2>ENTER MY NAME AND BIRTHDAY HERE!</h2>
+        <div class="question-box">
+            <p>1. What is my name?</p>
+            <input type="text" id="q1" placeholder="enter here...">
+        </div>
+        <div class="question-box">
+            <p>2. When is my birthday?</p>
+            <input type="text" id="q2" placeholder="dd/dd/yy (for example: 01/01/2025)">
+        </div>
+
+        <div id="quizForm" style="display:none;">
+            <div class="question-box">
+                <p>3. What is my favorite color?</p>
+                <label><input type="radio" name="q3" value="A"> a. Blue</label>
+                <label><input type="radio" name="q3" value="B"> b. Red</label>
+                <label><input type="radio" name="q3" value="C"> c. Green</label>
+                <label><input type="radio" name="q3" value="D"> d. Yellow</label>
+            </div>
+            <div class="question-box">
+                <p>4. What is my favorite animal?</p>
+                <label><input type="radio" name="q4" value="A"> a. Dog</label>
+                <label><input type="radio" name="q4" value="B"> b. Cat</label>
+                <label><input type="radio" name="q4" value="C"> c. Rabbit</label>
+                <label><input type="radio" name="q4" value="D"> d. Fish</label>
+            </div>
+            <div class="question-box">
+                <p>5. What is my favorite food?</p>
+                <label><input type="radio" name="q5" value="A"> a. Pizza</label>
+                <label><input type="radio" name="q5" value="B"> b. Sushi</label>
+                <label><input type="radio" name="q5" value="C"> c. Tacos</label>
+                <label><input type="radio" name="q5" value="D"> d. Burger</label>
+            </div>
+            <div class="question-box">
+                <p>6. What is my favorite season?</p>
+                <label><input type="radio" name="q6" value="A"> a. Spring</label>
+                <label><input type="radio" name="q6" value="B"> b. Summer</label>
+                <label><input type="radio" name="q6" value="C"> c. Autumn</label>
+                <label><input type="radio" name="q6" value="D"> d. Winter</label>
+            </div>
+            <div class="question-box">
+                <p>7. What is my favorite movie genre?</p>
+                <label><input type="radio" name="q7" value="A"> a. Comedy</label>
+                <label><input type="radio" name="q7" value="B"> b. Horror</label>
+                <label><input type="radio" name="q7" value="C"> c. Sci-fi</label>
+                <label><input type="radio" name="q7" value="D"> d. Thriller</label>
+            </div>
+            <div class="question-box">
+                <p>8. What is my favorite hobby?</p>
+                <label><input type="radio" name="q8" value="A"> a. Reading</label>
+                <label><input type="radio" name="q8" value="B"> b. Playing video games</label>
+                <label><input type="radio" name="q8" value="C"> c. Painting</label>
+                <label><input type="radio" name="q8" value="D"> d. Cooking</label>
+            </div>
+            <div class="question-box">
+                <p>9. What is my favorite type of music?</p>
+                <label><input type="radio" name="q9" value="A"> a. Pop</label>
+                <label><input type="radio" name="q9" value="B"> b. Rock</label>
+                <label><input type="radio" name="q9" value="C"> c. Classical</label>
+                <label><input type="radio" name="q9" value="D"> d. K-pop</label>
+            </div>
+            <div class="question-box">
+                <p>10. What is my favorite holiday?</p>
+                <label><input type="radio" name="q10" value="A"> a. Christmas</label>
+                <label><input type="radio" name="q10" value="B"> b. Halloween</label>
+                <label><input type="radio" name="q10" value="C"> c. New Year's Day</label>
+                <label><input type="radio" name="q10" value="D"> d. Valentine's Day</label>
+            </div>
+            <div class="question-box">
+                <p>11. What is my favorite subject in school?</p>
+                <label><input type="radio" name="q11" value="A"> a. Math</label>
+                <label><input type="radio" name="q11" value="B"> b. History</label>
+                <label><input type="radio" name="q11" value="C"> c. Science</label>
+                <label><input type="radio" name="q11" value="D"> d. Literature</label>
+            </div>
+            <div class="question-box">
+                <p>12. Where would I most like to travel?</p>
+                <label><input type="radio" name="q12" value="A"> a. Japan</label>
+                <label><input type="radio" name="q12" value="B"> b. Italy</label>
+                <label><input type="radio" name="q12" value="C"> c. Egypt</label>
+                <label><input type="radio" name="q12" value="D"> d. Thailand</label>
+            </div>
+            <div class="question-box">
+                <p>13. What is my favorite drink?</p>
+                <label><input type="radio" name="q13" value="A"> a. Coffee</label>
+                <label><input type="radio" name="q13" value="B"> b. Tea</label>
+                <label><input type="radio" name="q13" value="C"> c. Juice</label>
+                <label><input type="radio" name="q13" value="D"> d. Smoothie</label>
+            </div>
+            <div class="question-box">
+                <p>14. What is my favorite time of day?</p>
+                <label><input type="radio" name="q14" value="A"> a. Morning</label>
+                <label><input type="radio" name="q14" value="B"> b. Afternoon</label>
+                <label><input type="radio" name="q14" value="C"> c. Night</label>
+                <label><input type="radio" name="q14" value="D"> d. Sunset</label>
+            </div>
+            <div class="question-box">
+                <p>15. What is my favorite type of weather?</p>
+                <label><input type="radio" name="q15" value="A"> a. Sunny</label>
+                <label><input type="radio" name="q15" value="B"> b. Rainy</label>
+                <label><input type="radio" name="q15" value="C"> c. Snowy</label>
+                <label><input type="radio" name="q15" value="D"> d. Cloudy</label>
+            </div>
+            <div class="question-box">
+                <p>16. What is my favorite sport to watch?</p>
+                <label><input type="radio" name="q16" value="A"> a. Basketball</label>
+                <label><input type="radio" name="q16" value="B"> b. Football</label>
+                <label><input type="radio" name="q16" value="C"> c. Soccer</label>
+                <label><input type="radio" name="q16" value="D"> d. Tennis</label>
+            </div>
+            <div class="question-box">
+                <p>17. What is my favorite fruit?</p>
+                <label><input type="radio" name="q17" value="A"> a. Strawberry</label>
+                <label><input type="radio" name="q17" value="B"> b. Apple</label>
+                <label><input type="radio" name="q17" value="C"> c. Mango</label>
+                <label><input type="radio" name="q17" value="D"> d. Banana</label>
+            </div>
+            <div class="question-box">
+                <p>18. Am I a morning person or a night owl?</p>
+                <label><input type="radio" name="q18" value="A"> a. Morning person</label>
+                <label><input type="radio" name="q18" value="B"> b. Night owl</label>
+                <label><input type="radio" name="q18" value="C"> c. Both</label>
+                <label><input type="radio" name="q18" value="D"> d. Neither</label>
+            </div>
+            <div class="question-box">
+                <p>19. What's my favorite dessert?</p>
+                <label><input type="radio" name="q19" value="A"> a. Ice cream</label>
+                <label><input type="radio" name="q19" value="B"> b. Cake</label>
+                <label><input type="radio" name="q19" value="C"> c. Brownie</label>
+                <label><input type="radio" name="q19" value="D"> d. Pudding</label>
+            </div>
+            <div class="question-box">
+                <p>20. Do I prefer the beach or the mountains?</p>
+                <label><input type="radio" name="q20" value="A"> a. The beach</label>
+                <label><input type="radio" name="q20" value="B"> b. The mountains</label>
+                <label><input type="radio" name="q20" value="C"> c. Both</label>
+                <label><input type="radio" name="q20" value="D"> d. Neither</label>
+            </div>
+            <div class="question-box">
+                <p>21. What is my favorite book genre?</p>
+                <label><input type="radio" name="q21" value="A"> a. Fantasy</label>
+                <label><input type="radio" name="q21" value="B"> b. Mystery</label>
+                <label><input type="radio" name="q21" value="C"> c. Biography</label>
+                <label><input type="radio" name="q21" value="D"> d. Romance</label>
+            </div>
+            <div class="question-box">
+                <p>22. What is my dream job?</p>
+                <label><input type="radio" name="q22" value="A"> a. Doctor</label>
+                <label><input type="radio" name="q22" value="B"> b. Teacher</label>
+                <label><input type="radio" name="q22" value="C"> c. Artist</label>
+                <label><input type="radio" name="q22" value="D"> d. Programmer</label>
+            </div>
+            <div class="question-box">
+                <p>23. What is my favorite flower?</p>
+                <label><input type="radio" name="q23" value="A"> a. Rose</label>
+                <label><input type="radio" name="q23" value="B"> b. Sunflower</label>
+                <label><input type="radio" name="q23" value="C"> c. Tulip</label>
+                <label><input type="radio" name="q23" value="D"> d. Lily</label>
+            </div>
+            <div class="question-box">
+                <p>24. What is my favorite ice cream flavor?</p>
+                <label><input type="radio" name="q24" value="A"> a. Chocolate</label>
+                <label><input type="radio" name="q24" value="B"> b. Vanilla</label>
+                <label><input type="radio" name="q24" value="C"> c. Strawberry</label>
+                <label><input type="radio" name="q24" value="D"> d. Mint Chocolate Chip</label>
+            </div>
+            <div class="question-box">
+                <p>25. Do I prefer to watch movies at home or in the cinema?</p>
+                <label><input type="radio" name="q25" value="A"> a. At home</label>
+                <label><input type="radio" name="q25" value="B"> b. In the cinema</label>
+                <label><input type="radio" name="q25" value="C"> c. Both</label>
+                <label><input type="radio" name="q25" value="D"> d. Neither</label>
+            </div>
+            <div class="question-box">
+                <p>26. What is my favorite school subject?</p>
+                <label><input type="radio" name="q26" value="A"> a. English</label>
+                <label><input type="radio" name="q26" value="B"> b. Art</label>
+                <label><input type="radio" name="q26" value="C"> c. Physical Education</label>
+                <label><input type="radio" name="q26" value="D"> d. Music</label>
+            </div>
+            <div class="question-box">
+                <p>27. What is my favorite place to relax?</p>
+                <label><input type="radio" name="q27" value="A"> a. My bedroom</label>
+                <label><input type="radio" name="q27" value="B"> b. A park</label>
+                <label><input type="radio" name="q27" value="C"> c. A cafe</label>
+                <label><input type="radio" name="q27" value="D"> d. The library</label>
+            </div>
+            <div class="question-box">
+                <p>28. What is my favorite type of clothing?</p>
+                <label><input type="radio" name="q28" value="A"> a. Casual</label>
+                <label><input type="radio" name="q28" value="B"> b. Formal</label>
+                <label><input type="radio" name="q28" value="C"> c. Sporty</label>
+                <label><input type="radio" name="q28" value="D"> d. Vintage</label>
+            </div>
+            <div class="question-box">
+                <p>29. What's my favorite thing to do on a rainy day?</p>
+                <label><input type="radio" name="q29" value="A"> a. Watch a movie</label>
+                <label><input type="radio" name="q29" value="B"> b. Play a board game</label>
+                <label><input type="radio" name="q29" value="C"> c. Read a book</label>
+                <label><input type="radio" name="q29" value="D"> d. Drink hot chocolate</label>
+            </div>
+            <div class="question-box">
+                <p>30. What's my favorite animal that can fly?</p>
+                <label><input type="radio" name="q30" value="A"> a. Eagle</label>
+                <label><input type="radio" name="q30" value="B"> b. Butterfly</label>
+                <label><input type="radio" name="q30" value="C"> c. Parrot</label>
+                <label><input type="radio" name="q30" value="D"> d. Hummingbird</label>
+            </div>
+            
+            <button class="button" onclick="submitQuiz()">CHECK NOW!</button>
+        </div>
+        
+        <div id="result" style="display:none;"></div>
+        
+        <div class="gif-container" id="resultGif" style="display:none;">
+            <img id="gifImage" src="" alt="Result GIF">
+        </div>
+    </div>
+
+    <audio id="backgroundMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const musicIcon = document.getElementById('music-icon');
+            const audio = document.getElementById('backgroundMusic');
+            
+            musicIcon.addEventListener('click', function() {
+                if (audio.paused) {
+                    audio.play();
+                } else {
+                    audio.pause();
+                }
+            });
+
+            // Tự động ẩn form trắc nghiệm cho đến khi người dùng nhập tên và ngày sinh
+            document.getElementById('q1').addEventListener('input', toggleQuizForm);
+            document.getElementById('q2').addEventListener('input', toggleQuizForm);
+
+            function toggleQuizForm() {
+                const nameInput = document.getElementById('q1').value;
+                const dobInput = document.getElementById('q2').value;
+                const quizForm = document.getElementById('quizForm');
+                if (nameInput.trim() !== '' && dobInput.trim() !== '') {
+                    quizForm.style.display = 'block';
+                } else {
+                    quizForm.style.display = 'none';
+                }
+            }
+        });
+
+        function submitQuiz() {
+            const name = document.getElementById('q1').value;
+            const dob = document.getElementById('q2').value;
+            let score = 0;
+            const totalQuestions = 30;
+
+            // Kiểm tra câu hỏi không trắc nghiệm (tên và ngày sinh)
+            if (name.toLowerCase().trim() === 'Almendra') {
+                score++;
+            }
+            if (dob.trim() === '07/10/2009') {
+                score++;
+            }
+            
+            // Đáp án cho các câu hỏi trắc nghiệm (từ 3 đến 30)
+            const answers = {
+                'q3': 'A', 'q4': 'B', 'q5': 'D', 'q6': 'B', 'q7': 'A', 'q8': 'D', 'q9': 'A',
+                'q10': 'C', 'q11': 'C', 'q12': 'C', 'q13': 'A', 'q14': 'C', 'q15': 'D', 'q16': 'B',
+                'q17': 'B', 'q18': 'C', 'q19': 'C', 'q20': 'C', 'q21': 'A', 'q22': 'D', 'q23': 'C',
+                'q24': 'A', 'q25': 'C', 'q26': 'C', 'q27': 'A', 'q28': 'C', 'q29': 'D', 'q30': 'C'
+            };
+
+            // Vòng lặp để kiểm tra câu trả lời
+            for (const q in answers) {
+                const selected = document.querySelector(`input[name="${q}"]:checked`);
+                if (selected && selected.value === answers[q]) {
+                    score++;
+                }
+            }
+
+            const resultElement = document.getElementById('result');
+            const resultGif = document.getElementById('resultGif');
+            const gifImage = document.getElementById('gifImage');
+            
+            resultElement.style.display = 'block';
+            resultGif.style.display = 'block';
+
+            if (score === totalQuestions) {
+                resultElement.innerHTML = `🌟 Nice you are correct completely 100%! Good job ${score}/${totalQuestions} score. We are bestfriend!`;
+                gifImage.src = 'https://media.giphy.com/media/3o7TKBc3Bf75B7n6uA/giphy.gif';
+            } else if (score >= totalQuestions * 0.7) {
+                resultElement.innerHTML = `👏 Nice!  ${score}/${totalQuestions} Scỏe. i'm so happy cuz you trynna to understand me!`;
+                gifImage.src = 'https://media.giphy.com/media/KxubR0V7y5fA93x0sT/giphy.gif';
+            } else if (score >= totalQuestions * 0.4) {
+                resultElement.innerHTML = `😊 You have ${score}/${totalQuestions} Score. We need to know more about me!`;
+                gifImage.src = 'https://media.giphy.com/media/l4pTsh45DgTrK7YM0/giphy.gif';
+            } else {
+                resultElement.innerHTML = `😢 I'm sorry you are just have ${score}/${totalQuestions} Score. Almendra is very sad, we need to talk more!`;
+                gifImage.src = 'https://media.giphy.com/media/3o6wrFjQY4z7kE8lUc/giphy.gif';
+            }
+        }
+    </script>
+</body>
+</html>
