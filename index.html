@@ -1,415 +1,675 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Can you understand Almendra? 💖</title>
-    <style>
-        body {
-            font-family: 'Comic Sans MS', 'Arial', sans-serif;
-            background-color: #ffe4e1;
-            color: #4b0082;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            padding: 20px;
-            text-align: center;
-        }
-        .container {
-            background-color: #fff0f5;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            max-width: 800px;
-            width: 100%;
-        }
-        h1, h2 {
-            color: #ff69b4;
-        }
-        input[type="text"], input[type="date"] {
-            padding: 10px;
-            border-radius: 5px;
-            border: 1px solid #ffc0cb;
-            width: 80%;
-            margin-bottom: 20px;
-        }
-        .question-box {
-            background-color: #fff5ee;
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            text-align: left;
-        }
-        .question-box p {
-            font-weight: bold;
-            font-size: 1.1em;
-        }
-        .question-box label {
-            display: block;
-            margin: 10px 0;
-            cursor: pointer;
-            padding: 8px;
-            border-radius: 5px;
-            transition: background-color 0.3s;
-        }
-        .question-box label:hover {
-            background-color: #ffe4e1;
-        }
-        .button {
-            background-color: #ff69b4;
-            color: white;
-            padding: 15px 30px;
-            border: none;
-            border-radius: 5px;
-            font-size: 1em;
-            cursor: pointer;
-            transition: background-color 0.3s;
-        }
-        .button:hover {
-            background-color: #ff1493;
-        }
-        #result {
-            margin-top: 20px;
-            font-size: 1.5em;
-            font-weight: bold;
-            color: #ff69b4;
-        }
-        .gif-container {
-            margin: 20px 0;
-        }
-        .gif-container img {
-            max-width: 150px;
-            border-radius: 10px;
-        }
-        /* Music icon */
-        #music-icon {
-            position: fixed;
-            top: 20px;
-            left: 20px;
-            font-size: 2em;
-            cursor: pointer;
-            color: #ff69b4;
-            animation: bounce 2s infinite;
-        }
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-            40% { transform: translateY(-15px); }
-            60% { transform: translateY(-7px); }
-        }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<audio id="bg-audio" src="solas-piano.mp3" loop></audio>
+<title>Almendra - About Me & Quiz</title>
+<style>
+  /* Reset */
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+  body, html {
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom, #2c3e50 0%, #2980b9 60%, #6dd5fa 100%);
+    overflow-x: hidden;
+    color: #f0f8ff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  /* Container */
+  #app {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 15px 60px;
+    min-height: 100vh;
+    position: relative;
+  }
+  /* Slide container */
+  .slide {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    text-align: center;
+    padding: 0 20px;
+    animation: fadeSlide 1s ease forwards;
+  }
+  .slide.active {
+    display: flex;
+  }
+  @keyframes fadeSlide {
+    from {
+      opacity: 0; transform: translateY(30px);
+    }
+    to {
+      opacity: 1; transform: translateY(0);
+    }
+  }
+  h1, h2 {
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px rgba(0,0,0,0.3);
+  }
+  p {
+    max-width: 700px;
+    line-height: 1.6;
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+  }
+  .highlight {
+    color: #ffd700;
+    font-weight: 700;
+    text-shadow: 0 0 6px #ffd700;
+  }
+  /* Buttons */
+  .btn-group {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+  }
+  button {
+    background: #3498db;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px #2980b9;
+    transition: background 0.3s ease, box-shadow 0.2s ease;
+  }
+  button:active {
+    box-shadow: 0 3px #2980b9;
+    transform: translateY(3px);
+  }
+  button:disabled {
+    background: #7f8c8d;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+  /* Music control */
+  #music-control {
+    position: fixed;
+    top: 15px;
+    right: 20px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 30px;
+    width: 48px;
+    height: 48px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(255,255,255,0.5);
+    color: #fff;
+    font-size: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.3s ease;
+    z-index: 1000;
+  }
+  #music-control:hover {
+    background: rgba(255,255,255,0.35);
+  }
+
+  /* Quiz */
+  #quiz-container {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .quiz-question {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+  }
+  .quiz-options {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 30px;
+  }
+  .quiz-options li {
+    background: rgba(255,255,255,0.15);
+    padding: 12px 18px;
+    border-radius: 18px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: background 0.25s ease;
+  }
+  .quiz-options li:hover {
+    background: #2980b9;
+  }
+  .quiz-options li.selected {
+    background: #27ae60;
+    color: #fff;
+    font-weight: 700;
+  }
+  /* Waves background */
+  .wave-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 150px;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .wave {
+    position: absolute;
+    width: 200%;
+    height: 100%;
+    background-repeat: repeat-x;
+    background-position: 0 bottom;
+    animation: waveAnimation 10s linear infinite;
+  }
+  .wave1 {
+    background-image: url('https://i.ibb.co/vHfY2xN/wave1.svg');
+    opacity: 0.6;
+    bottom: 0;
+    animation-duration: 10s;
+    z-index: 1;
+  }
+  .wave2 {
+    background-image: url('https://i.ibb.co/5R5y0z1/wave2.svg');
+    opacity: 0.4;
+    bottom: 10px;
+    animation-duration: 15s;
+    animation-direction: reverse;
+    z-index: 2;
+  }
+  .wave3 {
+    background-image: url('https://i.ibb.co/zZxBpjV/wave3.svg');
+    opacity: 0.3;
+    bottom: 15px;
+    animation-duration: 20s;
+    z-index: 3;
+  }
+  @keyframes waveAnimation {
+    0% {
+      background-position-x: 0;
+    }
+    100% {
+      background-position-x: 1600px;
+    }
+  }
+  /* Responsive */
+  @media(max-width: 600px) {
+    p, .quiz-question {
+      font-size: 1rem;
+    }
+    button {
+      padding: 10px 18px;
+      font-size: 1rem;
+    }
+  }
+</style>
 </head>
 <body>
-    <div id="music-icon">🎵</div>
+<div id="app">
+  <!-- Slides -->
+  <div class="slide active" data-music="music/solas1.mp3">
+    <h1>Hello, I'm <span class="highlight">Ngọc Tiên (Almendra)</span></h1>
+    <p>Some people call me Dracula — I'm an introvert who finds peace in my own world.</p>
+  </div>
 
-    <div class="container">
-        <h1>Can you understand Almendra? 💖</h1>
-        <div class="gif-container">
-            <img src="https://media.giphy.com/media/l4pTsh45DgTrK7YM0/giphy.gif" alt="Cute animated question mark">
-        </div>
-        
-        <h2>ENTER MY NAME AND BIRTHDAY HERE!</h2>
-        <div class="question-box">
-            <p>1. What is my name?</p>
-            <input type="text" id="q1" placeholder="enter here...">
-        </div>
-        <div class="question-box">
-            <p>2. When is my birthday?</p>
-            <input type="text" id="q2" placeholder="dd/dd/yy (for example: 01/01/2025)">
-        </div>
+  <div class="slide" data-music="music/solas2.mp3">
+    <h2>About Me</h2>
+    <p>I'm Almendra, but you can call me anything you like. I love drawing, singing, learning new things, exploring science, and programming.</p>
+  </div>
 
-        <div id="quizForm" style="display:none;">
-            <div class="question-box">
-                <p>3. What is my favorite color?</p>
-                <label><input type="radio" name="q3" value="A"> a. Blue</label>
-                <label><input type="radio" name="q3" value="B"> b. Red</label>
-                <label><input type="radio" name="q3" value="C"> c. Green</label>
-                <label><input type="radio" name="q3" value="D"> d. Yellow</label>
-            </div>
-            <div class="question-box">
-                <p>4. What is my favorite animal?</p>
-                <label><input type="radio" name="q4" value="A"> a. Dog</label>
-                <label><input type="radio" name="q4" value="B"> b. Cat</label>
-                <label><input type="radio" name="q4" value="C"> c. Rabbit</label>
-                <label><input type="radio" name="q4" value="D"> d. Fish</label>
-            </div>
-            <div class="question-box">
-                <p>5. What is my favorite food?</p>
-                <label><input type="radio" name="q5" value="A"> a. Pizza</label>
-                <label><input type="radio" name="q5" value="B"> b. Sushi</label>
-                <label><input type="radio" name="q5" value="C"> c. Tacos</label>
-                <label><input type="radio" name="q5" value="D"> d. Burger</label>
-            </div>
-            <div class="question-box">
-                <p>6. What is my favorite season?</p>
-                <label><input type="radio" name="q6" value="A"> a. Spring</label>
-                <label><input type="radio" name="q6" value="B"> b. Summer</label>
-                <label><input type="radio" name="q6" value="C"> c. Autumn</label>
-                <label><input type="radio" name="q6" value="D"> d. Winter</label>
-            </div>
-            <div class="question-box">
-                <p>7. What is my favorite movie genre?</p>
-                <label><input type="radio" name="q7" value="A"> a. Comedy</label>
-                <label><input type="radio" name="q7" value="B"> b. Horror</label>
-                <label><input type="radio" name="q7" value="C"> c. Sci-fi</label>
-                <label><input type="radio" name="q7" value="D"> d. Thriller</label>
-            </div>
-            <div class="question-box">
-                <p>8. What is my favorite hobby?</p>
-                <label><input type="radio" name="q8" value="A"> a. Reading</label>
-                <label><input type="radio" name="q8" value="B"> b. Playing video games</label>
-                <label><input type="radio" name="q8" value="C"> c. Painting</label>
-                <label><input type="radio" name="q8" value="D"> d. Cooking</label>
-            </div>
-            <div class="question-box">
-                <p>9. What is my favorite type of music?</p>
-                <label><input type="radio" name="q9" value="A"> a. Pop</label>
-                <label><input type="radio" name="q9" value="B"> b. Rock</label>
-                <label><input type="radio" name="q9" value="C"> c. Classical</label>
-                <label><input type="radio" name="q9" value="D"> d. K-pop</label>
-            </div>
-            <div class="question-box">
-                <p>10. What is my favorite holiday?</p>
-                <label><input type="radio" name="q10" value="A"> a. Christmas</label>
-                <label><input type="radio" name="q10" value="B"> b. Halloween</label>
-                <label><input type="radio" name="q10" value="C"> c. New Year's Day</label>
-                <label><input type="radio" name="q10" value="D"> d. Valentine's Day</label>
-            </div>
-            <div class="question-box">
-                <p>11. What is my favorite subject in school?</p>
-                <label><input type="radio" name="q11" value="A"> a. Math</label>
-                <label><input type="radio" name="q11" value="B"> b. History</label>
-                <label><input type="radio" name="q11" value="C"> c. Science</label>
-                <label><input type="radio" name="q11" value="D"> d. Literature</label>
-            </div>
-            <div class="question-box">
-                <p>12. Where would I most like to travel?</p>
-                <label><input type="radio" name="q12" value="A"> a. Japan</label>
-                <label><input type="radio" name="q12" value="B"> b. Italy</label>
-                <label><input type="radio" name="q12" value="C"> c. Egypt</label>
-                <label><input type="radio" name="q12" value="D"> d. Thailand</label>
-            </div>
-            <div class="question-box">
-                <p>13. What is my favorite drink?</p>
-                <label><input type="radio" name="q13" value="A"> a. Coffee</label>
-                <label><input type="radio" name="q13" value="B"> b. Tea</label>
-                <label><input type="radio" name="q13" value="C"> c. Juice</label>
-                <label><input type="radio" name="q13" value="D"> d. Smoothie</label>
-            </div>
-            <div class="question-box">
-                <p>14. What is my favorite time of day?</p>
-                <label><input type="radio" name="q14" value="A"> a. Morning</label>
-                <label><input type="radio" name="q14" value="B"> b. Afternoon</label>
-                <label><input type="radio" name="q14" value="C"> c. Night</label>
-                <label><input type="radio" name="q14" value="D"> d. Sunset</label>
-            </div>
-            <div class="question-box">
-                <p>15. What is my favorite type of weather?</p>
-                <label><input type="radio" name="q15" value="A"> a. Sunny</label>
-                <label><input type="radio" name="q15" value="B"> b. Rainy</label>
-                <label><input type="radio" name="q15" value="C"> c. Snowy</label>
-                <label><input type="radio" name="q15" value="D"> d. Cloudy</label>
-            </div>
-            <div class="question-box">
-                <p>16. What is my favorite sport to watch?</p>
-                <label><input type="radio" name="q16" value="A"> a. Basketball</label>
-                <label><input type="radio" name="q16" value="B"> b. Football</label>
-                <label><input type="radio" name="q16" value="C"> c. Soccer</label>
-                <label><input type="radio" name="q16" value="D"> d. Tennis</label>
-            </div>
-            <div class="question-box">
-                <p>17. What is my favorite fruit?</p>
-                <label><input type="radio" name="q17" value="A"> a. Strawberry</label>
-                <label><input type="radio" name="q17" value="B"> b. Apple</label>
-                <label><input type="radio" name="q17" value="C"> c. Mango</label>
-                <label><input type="radio" name="q17" value="D"> d. Banana</label>
-            </div>
-            <div class="question-box">
-                <p>18. Am I a morning person or a night owl?</p>
-                <label><input type="radio" name="q18" value="A"> a. Morning person</label>
-                <label><input type="radio" name="q18" value="B"> b. Night owl</label>
-                <label><input type="radio" name="q18" value="C"> c. Both</label>
-                <label><input type="radio" name="q18" value="D"> d. Neither</label>
-            </div>
-            <div class="question-box">
-                <p>19. What's my favorite dessert?</p>
-                <label><input type="radio" name="q19" value="A"> a. Ice cream</label>
-                <label><input type="radio" name="q19" value="B"> b. Cake</label>
-                <label><input type="radio" name="q19" value="C"> c. Brownie</label>
-                <label><input type="radio" name="q19" value="D"> d. Pudding</label>
-            </div>
-            <div class="question-box">
-                <p>20. Do I prefer the beach or the mountains?</p>
-                <label><input type="radio" name="q20" value="A"> a. The beach</label>
-                <label><input type="radio" name="q20" value="B"> b. The mountains</label>
-                <label><input type="radio" name="q20" value="C"> c. Both</label>
-                <label><input type="radio" name="q20" value="D"> d. Neither</label>
-            </div>
-            <div class="question-box">
-                <p>21. What is my favorite book genre?</p>
-                <label><input type="radio" name="q21" value="A"> a. Fantasy</label>
-                <label><input type="radio" name="q21" value="B"> b. Mystery</label>
-                <label><input type="radio" name="q21" value="C"> c. Biography</label>
-                <label><input type="radio" name="q21" value="D"> d. Romance</label>
-            </div>
-            <div class="question-box">
-                <p>22. What is my dream job?</p>
-                <label><input type="radio" name="q22" value="A"> a. Doctor</label>
-                <label><input type="radio" name="q22" value="B"> b. Teacher</label>
-                <label><input type="radio" name="q22" value="C"> c. Artist</label>
-                <label><input type="radio" name="q22" value="D"> d. Programmer</label>
-            </div>
-            <div class="question-box">
-                <p>23. What is my favorite flower?</p>
-                <label><input type="radio" name="q23" value="A"> a. Rose</label>
-                <label><input type="radio" name="q23" value="B"> b. Sunflower</label>
-                <label><input type="radio" name="q23" value="C"> c. Tulip</label>
-                <label><input type="radio" name="q23" value="D"> d. Lily</label>
-            </div>
-            <div class="question-box">
-                <p>24. What is my favorite ice cream flavor?</p>
-                <label><input type="radio" name="q24" value="A"> a. Chocolate</label>
-                <label><input type="radio" name="q24" value="B"> b. Vanilla</label>
-                <label><input type="radio" name="q24" value="C"> c. Strawberry</label>
-                <label><input type="radio" name="q24" value="D"> d. Mint Chocolate Chip</label>
-            </div>
-            <div class="question-box">
-                <p>25. Do I prefer to watch movies at home or in the cinema?</p>
-                <label><input type="radio" name="q25" value="A"> a. At home</label>
-                <label><input type="radio" name="q25" value="B"> b. In the cinema</label>
-                <label><input type="radio" name="q25" value="C"> c. Both</label>
-                <label><input type="radio" name="q25" value="D"> d. Neither</label>
-            </div>
-            <div class="question-box">
-                <p>26. What is my favorite school subject?</p>
-                <label><input type="radio" name="q26" value="A"> a. English</label>
-                <label><input type="radio" name="q26" value="B"> b. Art</label>
-                <label><input type="radio" name="q26" value="C"> c. Physical Education</label>
-                <label><input type="radio" name="q26" value="D"> d. Music</label>
-            </div>
-            <div class="question-box">
-                <p>27. What is my favorite place to relax?</p>
-                <label><input type="radio" name="q27" value="A"> a. My bedroom</label>
-                <label><input type="radio" name="q27" value="B"> b. A park</label>
-                <label><input type="radio" name="q27" value="C"> c. A cafe</label>
-                <label><input type="radio" name="q27" value="D"> d. The library</label>
-            </div>
-            <div class="question-box">
-                <p>28. What is my favorite type of clothing?</p>
-                <label><input type="radio" name="q28" value="A"> a. Casual</label>
-                <label><input type="radio" name="q28" value="B"> b. Formal</label>
-                <label><input type="radio" name="q28" value="C"> c. Sporty</label>
-                <label><input type="radio" name="q28" value="D"> d. Vintage</label>
-            </div>
-            <div class="question-box">
-                <p>29. What's my favorite thing to do on a rainy day?</p>
-                <label><input type="radio" name="q29" value="A"> a. Watch a movie</label>
-                <label><input type="radio" name="q29" value="B"> b. Play a board game</label>
-                <label><input type="radio" name="q29" value="C"> c. Read a book</label>
-                <label><input type="radio" name="q29" value="D"> d. Drink hot chocolate</label>
-            </div>
-            <div class="question-box">
-                <p>30. What's my favorite animal that can fly?</p>
-                <label><input type="radio" name="q30" value="A"> a. Eagle</label>
-                <label><input type="radio" name="q30" value="B"> b. Butterfly</label>
-                <label><input type="radio" name="q30" value="C"> c. Parrot</label>
-                <label><input type="radio" name="q30" value="D"> d. Hummingbird</label>
-            </div>
-            
-            <button class="button" onclick="submitQuiz()">CHECK NOW!</button>
-        </div>
-        
-        <div id="result" style="display:none;"></div>
-        
-        <div class="gif-container" id="resultGif" style="display:none;">
-            <img id="gifImage" src="" alt="Result GIF">
-        </div>
+  <div class="slide" data-music="music/solas3.mp3">
+    <h2>My Interests</h2>
+    <p>I enjoy art, singing, science exploration, and coding. I love summer but dislike the heat; I hate winter but adore Christmas.</p>
+  </div>
+
+  <div class="slide" data-music="music/solas4.mp3">
+    <h2>My Personality</h2>
+    <p>I'm picky about food, dislike fish and cucumbers, but love vegetables and fruits. Despite being chubby, I love my looks and am confident.</p>
+    <p>My health is weak, but I stay up late and wake early, even though it’s unhealthy. I prefer staying home and live frugally.</p>
+  </div>
+
+  <div class="slide" data-music="music/solas5.mp3">
+    <h2>My Talents & Struggles</h2>
+    <p>I'm a skilled cook, thanks to my mom. But due to limited social interaction, I have autism traits and depression. Yet, I'm okay and work on loving myself daily.</p>
+  </div>
+
+  <div class="slide" data-music="music/solas6.mp3">
+    <h2>Favorite Quote</h2>
+    <p><em>"Nothing is impossible."</em> This quote inspires and motivates me every day.</p>
+  </div>
+
+  <div class="slide" data-music="music/solas7.mp3">
+    <h2>My Dreams</h2>
+    <p>I dream of becoming a programmer. Even though I love science, technology and coding give me power to create.</p>
+  </div>
+
+  <div class="slide" data-music="music/solas8.mp3">
+    <h2>Let's Connect</h2>
+    <p>If you want to reach me or follow me, just get in touch!</p>
+    <div class="btn-group">
+      <button id="btn-quiz-yes">Take Quiz</button>
+      <button id="btn-quiz-no">No Thanks</button>
     </div>
+  </div>
 
-    <audio id="backgroundMusic" loop>
-        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3" type="audio/mpeg">
-    </audio>
+  <!-- Quiz container -->
+  <div class="slide" id="quiz-slide" style="flex-direction: column;">
+    <h2>Quiz: How Well Do You Know Almendra?</h2>
+    <div id="quiz-container"></div>
+    <div class="btn-group">
+      <button id="btn-quiz-prev" disabled>Previous</button>
+      <button id="btn-quiz-next" disabled>Next</button>
+      <button id="btn-quiz-submit" style="display:none;">Submit</button>
+    </div>
+  </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const musicIcon = document.getElementById('music-icon');
-            const audio = document.getElementById('backgroundMusic');
-            
-            musicIcon.addEventListener('click', function() {
-                if (audio.paused) {
-                    audio.play();
-                } else {
-                    audio.pause();
-                }
-            });
+  <!-- Thank you Slide -->
+  <div class="slide" id="thank-you-slide" style="flex-direction: column;">
+    <h2>Thank you for trying to understand me!</h2>
+    <p>I appreciate your time and effort. Stay awesome! 💙</p>
+  </div>
+</div>
 
-            // Tự động ẩn form trắc nghiệm cho đến khi người dùng nhập tên và ngày sinh
-            document.getElementById('q1').addEventListener('input', toggleQuizForm);
-            document.getElementById('q2').addEventListener('input', toggleQuizForm);
+<!-- Music Control -->
+<button id="music-control" title="Toggle Music">▶️</button>
 
-            function toggleQuizForm() {
-                const nameInput = document.getElementById('q1').value;
-                const dobInput = document.getElementById('q2').value;
-                const quizForm = document.getElementById('quizForm');
-                if (nameInput.trim() !== '' && dobInput.trim() !== '') {
-                    quizForm.style.display = 'block';
-                } else {
-                    quizForm.style.display = 'none';
-                }
-            }
-        });
+<!-- Waves background -->
+<div class="wave-container">
+  <div class="wave wave1"></div>
+  <div class="wave wave2"></div>
+  <div class="wave wave3"></div>
+</div>
 
-        function submitQuiz() {
-            const name = document.getElementById('q1').value;
-            const dob = document.getElementById('q2').value;
-            let score = 0;
-            const totalQuestions = 30;
+<!-- Audio element -->
+<audio id="bg-audio" src="solas-piano.mp3" loop></audio>
 
-            // Kiểm tra câu hỏi không trắc nghiệm (tên và ngày sinh)
-            if (name.toLowerCase().trim() === 'Almendra') {
-                score++;
-            }
-            if (dob.trim() === '07/10/2009') {
-                score++;
-            }
-            
-            // Đáp án cho các câu hỏi trắc nghiệm (từ 3 đến 30)
-            const answers = {
-                'q3': 'A', 'q4': 'B', 'q5': 'D', 'q6': 'B', 'q7': 'A', 'q8': 'D', 'q9': 'A',
-                'q10': 'C', 'q11': 'C', 'q12': 'C', 'q13': 'A', 'q14': 'C', 'q15': 'D', 'q16': 'B',
-                'q17': 'B', 'q18': 'C', 'q19': 'C', 'q20': 'C', 'q21': 'A', 'q22': 'D', 'q23': 'C',
-                'q24': 'A', 'q25': 'C', 'q26': 'C', 'q27': 'A', 'q28': 'C', 'q29': 'D', 'q30': 'C'
-            };
+<script>
+  // Slide & music data
+  const bgAudio = document.getElementById('bg-audio');
+  const slides = document.querySelectorAll('.slide');
+  const musicControlBtn = document.getElementById('music-control');
 
-            // Vòng lặp để kiểm tra câu trả lời
-            for (const q in answers) {
-                const selected = document.querySelector(`input[name="${q}"]:checked`);
-                if (selected && selected.value === answers[q]) {
-                    score++;
-                }
-            }
+  let currentSlideIndex = 0;
+  let quizActive = false;
 
-            const resultElement = document.getElementById('result');
-            const resultGif = document.getElementById('resultGif');
-            const gifImage = document.getElementById('gifImage');
-            
-            resultElement.style.display = 'block';
-            resultGif.style.display = 'block';
+  // Music control
+  let isMusicPlaying = false;
 
-            if (score === totalQuestions) {
-                resultElement.innerHTML = `🌟 Nice you are correct completely 100%! Good job ${score}/${totalQuestions} score. We are bestfriend!`;
-                gifImage.src = 'https://media.giphy.com/media/3o7TKBc3Bf75B7n6uA/giphy.gif';
-            } else if (score >= totalQuestions * 0.7) {
-                resultElement.innerHTML = `👏 Nice!  ${score}/${totalQuestions} Scỏe. i'm so happy cuz you trynna to understand me!`;
-                gifImage.src = 'https://media.giphy.com/media/KxubR0V7y5fA93x0sT/giphy.gif';
-            } else if (score >= totalQuestions * 0.4) {
-                resultElement.innerHTML = `😊 You have ${score}/${totalQuestions} Score. We need to know more about me!`;
-                gifImage.src = 'https://media.giphy.com/media/l4pTsh45DgTrK7YM0/giphy.gif';
-            } else {
-                resultElement.innerHTML = `😢 I'm sorry you are just have ${score}/${totalQuestions} Score. Almendra is very sad, we need to talk more!`;
-                gifImage.src = 'https://media.giphy.com/media/3o6wrFjQY4z7kE8lUc/giphy.gif';
-            }
-        }
-    </script>
-</body>
-</html>
+  function updateMusicForSlide(index) {
+    const slide = slides[index];
+    if (!slide) return;
+    const musicSrc = slide.getAttribute('data-music');
+    if (musicSrc) {
+      bgAudio.src = musicSrc;
+      // Nếu nhạc đang phát, tự động phát lại bài mới
+      if (isMusicPlaying) {
+        bgAudio.play().catch(e => console.error("Lỗi khi phát nhạc:", e));
+      }
+    }
+  }
+
+  function toggleMusic() {
+    if (isMusicPlaying) {
+      bgAudio.pause();
+      isMusicPlaying = false;
+      musicControlBtn.textContent = '▶️';
+    } else {
+      bgAudio.play().catch(e => console.error("Lỗi khi phát nhạc:", e));
+      isMusicPlaying = true;
+      musicControlBtn.textContent = '⏸️';
+    }
+  }
+
+  musicControlBtn.addEventListener('click', toggleMusic);
+
+  // Show slide function
+  function showSlide(index) {
+    if (index < 0 || index >= slides.length) return;
+    slides.forEach((s, i) => s.classList.toggle('active', i === index));
+    currentSlideIndex = index;
+    updateMusicForSlide(index); 
+    
+    // If quiz or thank you slides, hide next/prev buttons (quiz controls are separate)
+    if (index === slides.length - 2) { 
+      setupQuiz();
+    }
+  }
+
+  // Navigation Buttons for normal slides (except quiz)
+  function createNavButtons() {
+    const btnGroup = document.createElement('div');
+    btnGroup.className = 'btn-group';
+    const btnPrev = document.createElement('button');
+    btnPrev.textContent = 'Previous';
+    const btnNext = document.createElement('button');
+    btnNext.textContent = 'Next';
+
+    btnPrev.addEventListener('click', () => {
+      if (quizActive) return;
+      if (currentSlideIndex > 0) showSlide(currentSlideIndex - 1);
+    });
+    btnNext.addEventListener('click', () => {
+      if (quizActive) return;
+      if (currentSlideIndex < slides.length - 3) showSlide(currentSlideIndex + 1);
+    });
+
+    btnGroup.appendChild(btnPrev);
+    btnGroup.appendChild(btnNext);
+    return btnGroup;
+  }
+
+  // Add nav buttons to each normal slide (except quiz and thank you)
+  slides.forEach((slide, i) => {
+    if (i < slides.length - 2) {
+      const navs = createNavButtons();
+      slide.appendChild(navs);
+    }
+  });
+
+  // Quiz data
+  const quizQuestions = [
+    {
+      question: "What is Almendra's real name?",
+      options: ["Pham Hong Ngoc Tien", "Nguyen Van A", "Le Thi B", "Tran Van C"],
+      answer: 0,
+      type: "text"
+    },
+    {
+      question: "When was Almendra born?",
+      options: ["07/10/2009", "01/01/2010", "31/12/2008", "15/08/2009"],
+      answer: 0,
+      type: "text"
+    },
+    // 30 trắc nghiệm từ đoạn văn
+    {
+      question: "What nickname does Almendra have due to her introverted nature?",
+      options: ["Dracula", "Vampire", "Ally", "Luna"],
+      answer: 0
+    },
+    {
+      question: "Which of the following is NOT one of Almendra's hobbies?",
+      options: ["Singing", "Drawing", "Playing Football", "Programming"],
+      answer: 2
+    },
+    {
+      question: "What season does Almendra especially love?",
+      options: ["Winter", "Summer", "Spring", "Autumn"],
+      answer: 1
+    },
+    {
+      question: "Which food does Almendra dislike the most?",
+      options: ["Cucumber", "Fish", "Vegetables", "Fruit"],
+      answer: 0
+    },
+    {
+      question: "What does Almendra like more than meat?",
+      options: ["Vegetables and fruit", "Fish", "Candy", "Bread"],
+      answer: 0
+    },
+    {
+      question: "Which health condition does Almendra struggle with?",
+      options: ["Weak health and frequent illness", "Perfect health", "No health issues", "Sports injury"],
+      answer: 0
+    },
+    {
+      question: "What does Almendra often do despite weak health?",
+      options: ["Stay up late and wake early", "Exercise regularly", "Eat healthy meals", "Sleep early"],
+      answer: 0
+    },
+    {
+      question: "How does Almendra feel about her appearance?",
+      options: ["Very confident", "Not confident", "Indifferent", "Shy"],
+      answer: 0
+    },
+    {
+      question: "What is Almendra's dream job?",
+      options: ["Programmer", "Scientist", "Doctor", "Teacher"],
+      answer: 0
+    },
+    {
+      question: "What phrase inspires Almendra?",
+      options: ["Nothing is impossible", "Never give up", "Carpe diem", "Believe in yourself"],
+      answer: 0
+    },
+    {
+      question: "What animal does Almendra love very much?",
+      options: ["Cats", "Dogs", "Birds", "Fish"],
+      answer: 0
+    },
+    {
+      question: "Who taught Almendra how to cook?",
+      options: ["Her mother", "Her father", "A chef", "A friend"],
+      answer: 0
+    },
+    {
+      question: "What condition does Almendra have due to limited social contact?",
+      options: ["Autism", "ADHD", "No condition", "Allergy"],
+      answer: 0
+    },
+    {
+      question: "What mood condition has Almendra experienced?",
+      options: ["Depression", "Anxiety", "Happiness", "Bipolar disorder"],
+      answer: 0
+    },
+    {
+      question: "What does Almendra prefer to do most of the time?",
+      options: ["Stay at home", "Go out and party", "Travel", "Play sports"],
+      answer: 0
+    },
+    {
+      question: "How does Almendra live financially?",
+      options: ["Very frugally", "Spendthrift", "Average", "Extravagant"],
+      answer: 0
+    },
+    {
+      question: "What is Almendra’s attitude towards food?",
+      options: ["Picky eater", "Eats everything", "Vegetarian only", "Fast food lover"],
+      answer: 0
+    },
+    {
+      question: "What does Almendra dislike about the cold season?",
+      options: ["Hates the cold", "Loves the cold", "Indifferent", "Enjoys winter sports"],
+      answer: 0
+    },
+    {
+      question: "What holiday does Almendra enjoy despite disliking winter?",
+      options: ["Christmas", "New Year", "Halloween", "Easter"],
+      answer: 0
+    },
+    {
+      question: "How does Almendra usually feel about social judgment?",
+      options: ["Confident and dislikes it", "Shy and afraid", "Indifferent", "Enjoys it"],
+      answer: 0
+    },
+    {
+      question: "What is Almendra's relationship with animals?",
+      options: ["Loves them especially cats", "Afraid of animals", "Indifferent", "Only likes dogs"],
+      answer: 0
+    },
+    {
+      question: "What is Almendra's nickname related to her introverted nature?",
+      options: ["Dracula", "Alm", "Tien", "Ngoc"],
+      answer: 0
+    },
+    {
+      question: "What kind of cooking skills does Almendra have?",
+      options: ["Very versatile", "Basic only", "None", "Professional chef"],
+      answer: 0
+    },
+    {
+      question: "How does Almendra deal with self-blame?",
+      options: ["Sometimes blames herself a lot", "Never blames herself", "Always confident", "Ignores it"],
+      answer: 0
+    },
+    {
+      question: "What does Almendra say about her health habits?",
+      options: ["Often stays up late and wakes early", "Always sleeps well", "Exercises daily", "Eats balanced diet"],
+      answer: 0
+    },
+    {
+      question: "What is Almendra's favorite time of year?",
+      options: ["Summer", "Winter", "Spring", "Autumn"],
+      answer: 0
+    },
+    {
+      question: "How does Almendra feel about spending money?",
+      options: ["Lives frugally and saves money", "Spends freely", "Indifferent", "Likes luxury"],
+      answer: 0
+    },
+    {
+      question: "What is Almendra's attitude towards social life?",
+      options: ["Limited social contact", "Very social", "Extroverted", "Likes parties"],
+      answer: 0
+    },
+    {
+      question: "What is Almendra's usual activity?",
+      options: ["Stays home mostly", "Travels a lot", "Sports enthusiast", "Party lover"],
+      answer: 0
+    },
+    {
+      question: "How does Almendra feel about her confidence?",
+      options: ["Very confident", "Shy", "Indifferent", "Unsure"],
+      answer: 0
+    },
+  ];
+
+  // Quiz state
+  let currentQuizIndex = 0;
+  let userAnswers = [];
+
+  const quizContainer = document.getElementById('quiz-container');
+  const btnQuizPrev = document.getElementById('btn-quiz-prev');
+  const btnQuizNext = document.getElementById('btn-quiz-next');
+  const btnQuizSubmit = document.getElementById('btn-quiz-submit');
+
+  // Render quiz question
+  function renderQuizQuestion() {
+    const q = quizQuestions[currentQuizIndex];
+    quizContainer.innerHTML = `<div class="quiz-question">${currentQuizIndex+1}. ${q.question}</div>`;
+    let optionsHtml = '<ul class="quiz-options">';
+    q.options.forEach((opt, i) => {
+      optionsHtml += `<li data-index="${i}">${opt}</li>`;
+    });
+    optionsHtml += '</ul>';
+    quizContainer.innerHTML += optionsHtml;
+
+    // Highlight selected if any
+    if (userAnswers[currentQuizIndex] !== undefined) {
+      const lis = quizContainer.querySelectorAll('li');
+      lis.forEach(li => {
+        if (parseInt(li.dataset.index) === userAnswers[currentQuizIndex]) {
+          li.classList.add('selected');
+        }
+      });
+      btnQuizNext.disabled = false;
+      btnQuizSubmit.style.display = currentQuizIndex === quizQuestions.length -1 ? 'inline-block' : 'none';
+    } else {
+      btnQuizNext.disabled = true;
+      btnQuizSubmit.style.display = 'none';
+    }
+
+    // Option click event
+    const optionsLis = quizContainer.querySelectorAll('li');
+    optionsLis.forEach(li => {
+      li.onclick = () => {
+        // Remove previous selection
+        optionsLis.forEach(l => l.classList.remove('selected'));
+        li.classList.add('selected');
+        userAnswers[currentQuizIndex] = parseInt(li.dataset.index);
+        btnQuizNext.disabled = false;
+        if (currentQuizIndex === quizQuestions.length - 1) {
+          btnQuizSubmit.style.display = 'inline-block';
+        }
+      };
+    });
+  }
+
+  // Quiz navigation
+  btnQuizPrev.onclick = () => {
+    if (currentQuizIndex > 0) {
+      currentQuizIndex--;
+      renderQuizQuestion();
+      btnQuizNext.disabled = userAnswers[currentQuizIndex] === undefined;
+      btnQuizSubmit.style.display = 'none';
+    }
+  };
+  btnQuizNext.onclick = () => {
+    if (userAnswers[currentQuizIndex] === undefined) return;
+    if (currentQuizIndex < quizQuestions.length - 1) {
+      currentQuizIndex++;
+      renderQuizQuestion();
+    }
+  };
+  btnQuizSubmit.onclick = () => {
+    // Calculate score
+    let score = 0;
+    quizQuestions.forEach((q, i) => {
+      if (userAnswers[i] === q.answer) score++;
+    });
+    quizContainer.innerHTML = `
+      <h3>Your score: ${score} / ${quizQuestions.length}</h3>
+      <p>${score === quizQuestions.length ? "Amazing! You know Almendra very well! 💙" : "Thanks for trying to know me better!"}</p>
+      <button id="btn-restart">Restart Quiz</button>
+      <button id="btn-end">End</button>
+    `;
+    btnQuizPrev.style.display = 'none';
+    btnQuizNext.style.display = 'none';
+    btnQuizSubmit.style.display = 'none';
+
+    // Restart or end buttons
+    document.getElementById('btn-restart').onclick = () => {
+      currentQuizIndex = 0;
+      userAnswers = [];
+      btnQuizPrev.style.display = 'inline-block';
+      btnQuizNext.style.display = 'inline-block';
+      btnQuizSubmit.style.display = 'none';
+      renderQuizQuestion();
+    };
+    document.getElementById('btn-end').onclick = () => {
+      showSlide(slides.length - 1); // thank you slide
+    };
+  };
+
+  // Setup quiz at start
+  function setupQuiz() {
+    quizActive = true;
+    currentQuizIndex = 0;
+    userAnswers = [];
+    btnQuizPrev.style.display = 'inline-block';
+    btnQuizNext.style.display = 'inline-block';
+    btnQuizSubmit.style.display = 'none';
+    renderQuizQuestion();
+  }
+
+  // Buttons on last slide before quiz
+  document.getElementById('btn-quiz-yes').onclick = () => {
+    showSlide(slides.length - 2); // quiz slide
+  };
+  document.getElementById('btn-quiz-no').onclick = () => {
+    showSlide(slides.length - 1); // thank you slide
+  };
+
+  // Start with first slide
+  showSlide(0);
+
+  // --- Animations and different slide effects ---
+
+  // Slide 0: fade in with wave background
+  slides[0].style.animation = 'fadeIn 1.5s ease forwards';
+
+  // Slide 1: zoom-in text effect
+  slides[1].style.animation = 'zoomIn 1.5s ease forwards';
+
+  // Slide 2: slide in from left
+  slides[2].style.animation = 'slideInLeft 1.5s ease forwards';
+
+  // Slide 3: rotate text in
+  slides[3].style.animation = 'rotateIn 1.5s ease forwards';
+
+  // Slide 4: bounce effect
+  slides[4].style.animation = 'bounceIn 1.5s ease forwards';
+
+  // You can add more animations or different effects per slide as you like
+
+</script>
